@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://judithhubbard.github.io/sitemap.xml
