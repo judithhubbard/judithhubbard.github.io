@@ -613,8 +613,8 @@ const tracks = [
   { id: "js", group: "sun", name: "Total summer energy at 65°N (days above 275 W/m²)", get: (t) => JS[t - T0], val: (v) => v.toFixed(2) + " GJ/m²", lo: 4.6, hi: 5.3, ticks: [4.8, 5.0, 5.2], fmt: (v) => v.toFixed(1) },
   { id: "co2", group: "earth", col: COL.co2, name: "Atmospheric CO₂", co2: true, get: (t) => iceCO2At(t), val: (v) => v.toFixed(0) + " ppm", lo: 150, hi: 480, ticks: [200, 300, 400], fmt: (v) => v.toFixed(0) },
   { id: "dust", group: "earth", col: COL.dust, name: "Dust reaching the Southern Ocean (ODP 1090)", series: ["dustT", "dustV"], get: (t) => seriesAt(D.dustT, D.dustV, t), val: (v) => v.toFixed(1) + " g/cm² per 1,000 yr", lo: 0, hi: 20, ticks: [0, 5, 10, 15], fmt: (v) => v.toFixed(0) },
-  { id: "ice", group: "earth", col: COL.ice, name: "Benthic δ¹⁸O (ice volume + deep-water temperature)", lr: true, get: (t) => lrAt(t), val: (v) => v.toFixed(2) + " ‰", lo: 5.2, hi: 2.4, ticks: [3, 4, 5], fmt: (v) => v.toFixed(0) },
-  { id: "loss", group: "earth", col: COL.ice, name: "Rate of δ¹⁸O decrease per 1,000 yr (ice loss + deep-water warming)", get: (t) => LOSS[t - T0], val: (v) => v.toFixed(3) + " ‰/kyr", lo: -0.15, hi: 0.3, ticks: [-0.1, 0, 0.1, 0.2], fmt: (v) => v.toFixed(1) },
+  { id: "ice", group: "earth", col: COL.ice, name: "Ice volume (benthic δ¹⁸O)", lr: true, get: (t) => lrAt(t), val: (v) => v.toFixed(2) + " ‰", lo: 5.2, hi: 2.4, ticks: [3, 4, 5], fmt: (v) => v.toFixed(0) },
+  { id: "loss", group: "earth", col: COL.ice, name: "Ice loss rate (δ¹⁸O decrease per 1,000 yr)", get: (t) => LOSS[t - T0], val: (v) => v.toFixed(3) + " ‰/kyr", lo: -0.15, hi: 0.3, ticks: [-0.1, 0, 0.1, 0.2], fmt: (v) => v.toFixed(1) },
 ];
 const TRACK_H = 104, TRACK_GAP = 12, HEAD = 27, TB_T = 4, TB_B = 40;
 let order = tracks.map((tr) => tr.id), shown = new Set(order);
@@ -631,8 +631,8 @@ const CMP = [
   { id: "js", name: "Summer energy 65°N", unit: "GJ/m²", a: (i) => JS[i] },
   { id: "co2", name: "CO₂ (ice cores)", unit: "ppm", a: (i) => CO2_1[i] },
   { id: "dust", name: "Dust", unit: "g/cm² per 1,000 yr", a: (i) => DUST_1[i] },
-  { id: "ice", name: "Benthic δ¹⁸O", unit: "‰; higher = more ice, colder deep water", a: (i) => LR1[i], flipName: ["more ice ↑", "less ice ↑"] },
-  { id: "loss", name: "δ¹⁸O decrease rate", unit: "‰ per 1,000 yr; up = melting or warming", a: (i) => LOSS[i] },
+  { id: "ice", name: "Ice volume (δ¹⁸O)", unit: "‰; higher = more ice, colder deep water", a: (i) => LR1[i], flipName: ["more ice ↑", "less ice ↑"] },
+  { id: "loss", name: "Ice loss rate", unit: "‰ per 1,000 yr; up = melting or warming", a: (i) => LOSS[i] },
 ];
 let cmpFlip = new Set(["ice"]);
 const cmpCol = (id) => colOf(tracks.find((x) => x.id === id));
