@@ -125,13 +125,39 @@ canvas { display: block; }
 .player button { padding: 2px 9px; }
 .player select, .player input { padding: 1px 4px !important; }
 @media (max-width: 640px) { .player { grid-template-columns: minmax(0, 1fr); } }
+.introwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 24px; align-items: start; margin: 0 0 14px; }
+@media (max-width: 860px) { .introwrap { grid-template-columns: minmax(0, 1fr); } }
+.intro { color: var(--muted); max-width: 80ch; }
+.intro p { margin: 0 0 8px; }
+.intro ul, .cycbox ul { margin: 0 0 8px; padding-left: 20px; } .intro li, .cycbox li { margin: 3px 0; }
+.cycbox { background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 14px; font-size: 13.5px; }
+.cycbox h3 { margin: 0 0 4px; }
 .sources { font-size: 12.5px; color: var(--muted); margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 12px; }
 .sources p { margin: 0 0 4px; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
 </style>
 
 <div class="wrap">
-  <h1 style="margin-bottom:14px">Orbital cycles and ice ages</h1>
+  <h1 style="margin-bottom:10px">Orbital cycles and ice ages</h1>
+  <div class="introwrap">
+    <div class="intro">
+      <p>Over the last 3 million years, ice sheets have grown and melted dozens of times. Milankovitch proposed that these cycles are paced by slow changes in Earth’s orbit, which change how much sunlight reaches high northern latitudes in summer.</p>
+      <ul>
+        <li><b>Part 1:</b> how eccentricity, tilt, and precession change sunlight by season and latitude.</li>
+        <li><b>Part 2:</b> orbital cycles and sunlight at 65°N alongside records of ice volume, CO₂, and dust, from 3 million years ago to 100,000 years in the future.</li>
+        <li><b>Parts 3–4:</b> compare records and test for time lags.</li>
+      </ul>
+      <p>Before about 1 million years ago, ice ages came roughly every 41,000 years; since then, roughly every 100,000. What could cause the change?</p>
+    </div>
+    <aside class="cycbox">
+      <h3>Orbital cycles</h3>
+      <ul>
+        <li><b>Eccentricity</b> (orbit shape): ~100,000 and 405,000 years</li>
+        <li><b>Obliquity</b> (tilt): ~41,000 years</li>
+        <li><b>Precession</b> (season of closest approach): ~19,000–23,000 years</li>
+      </ul>
+    </aside>
+  </div>
 
   <div class="player" role="region" aria-label="Time controls">
     <div class="row">
