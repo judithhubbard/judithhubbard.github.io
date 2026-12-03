@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>html,body{margin:0}.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; margin-top: 28px; padding-top: 10px; border-top: 1px solid #ddd; font-size: 13px; color: var(--muted); }
 .foot a { color: inherit; }
+.topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.madeby { position: relative; font-size: 13px; color: #555; white-space: nowrap; }
+.madeby summary { cursor: pointer; list-style: none; font-weight: 400; }
+.madeby summary::-webkit-details-marker { display: none; }
+.madeby summary::after { content: " ▾"; }
+.madeby[open] summary::after { content: " ▴"; }
+.madeby nav { position: absolute; right: 0; top: 100%; margin-top: 6px; z-index: 30; display: flex; flex-direction: column; min-width: 220px; background: #fff; border: 1px solid #ccc; box-shadow: 0 3px 10px rgba(0,0,0,0.12); padding: 4px 0; }
+.madeby nav a { padding: 6px 14px; color: #000; text-decoration: none; }
+.madeby nav a:hover, .madeby nav a:focus-visible { background: #f0f0f0; }
 </style>
 <title>Orbital cycles and ice ages</title>
 <meta name="description" content="Interactive explorer of Earth’s orbital cycles, summer sunlight at 65°N, and 3 million years of ice volume, CO₂ and dust records.">
@@ -138,7 +147,18 @@ canvas { display: block; }
 </style>
 
 <div class="wrap">
-  <h1 style="margin-bottom:10px">Orbital cycles and ice ages</h1>
+  <header class="topbar">
+    <h1 style="margin-bottom:10px">Orbital cycles and ice ages</h1>
+    <details class="madeby">
+      <summary>Made by Judith Hubbard</summary>
+      <nav>
+        <a href="https://earthquakeinsights.substack.com" data-ev="earthquake-insights">Earthquake Insights</a>
+        <a href="https://earthquakeinsights.com/unusual/" data-ev="unusual-earthquakes">Unusual earthquakes</a>
+        <a href="https://judithhubbard.github.io/snowball-earth-model/" data-ev="snowball">Snowball Earth model</a>
+        <a href="https://statebilltracker.org" data-ev="state-bill-tracker">State Bill Tracker</a>
+      </nav>
+    </details>
+  </header>
   <div class="introwrap">
     <div class="intro">
       <p>Over the last 3 million years, ice sheets have grown and melted dozens of times. Milankovitch proposed that these cycles are paced by slow changes in Earth’s orbit, which change how much sunlight reaches high northern latitudes in summer.</p>
@@ -257,9 +277,6 @@ canvas { display: block; }
     <p>Dust: dust mass accumulation rate at ODP Site 1090, subantarctic Atlantic. Martínez-García, A. et al. (2011). Southern Ocean dust–climate coupling over the past four million years. <i>Nature</i> 476, 312–316 (data: PANGAEA, doi:10.1594/PANGAEA.767458, CC-BY 3.0).</p>
     <p>Benthic δ¹⁸O (ice volume and deep-water temperature): benthic foraminifera δ¹⁸O stack, Lisiecki, L. E. &amp; Raymo, M. E. (2005). A Pliocene-Pleistocene stack of 57 globally distributed benthic δ¹⁸O records. <i>Paleoceanography</i> 20, PA1003. Higher δ¹⁸O means more ice on land and colder deep water. Rate of ice loss: change in δ¹⁸O per 1,000 years after a 5,000-year running mean. Note that the LR04 timescale was partly tuned to orbital forcing.</p>
   </div>
-  <footer class="foot">
-    <span>Made by Judith Hubbard · <a href="https://earthquakeinsights.substack.com" data-ev="earthquake-insights">Earthquake Insights</a> · <a href="https://earthquakeinsights.com/unusual/" data-ev="unusual-earthquakes">Unusual earthquakes</a> · <a href="https://judithhubbard.github.io/snowball-earth-model/" data-ev="snowball">Snowball Earth model</a> · <a href="https://statebilltracker.org" data-ev="state-bill-tracker">State Bill Tracker</a></span>
-  </footer>
 </div>
 
 <script src="data.js"></script>
@@ -1027,6 +1044,11 @@ document.fonts && document.fonts.ready.then(() => { drawExplorer(); drawTime(); 
   }));
   document.querySelectorAll("h2").forEach((h) => io.observe(h));
 })();
+</script>
+<script>
+// close the "Made by" menu when clicking elsewhere or pressing Esc
+document.addEventListener('click', e => { const d = document.querySelector('details.madeby'); if (d && d.open && !d.contains(e.target)) d.open = false; });
+document.addEventListener('keydown', e => { const d = document.querySelector('details.madeby'); if (e.key === 'Escape' && d) d.open = false; });
 </script>
 
 </html>
