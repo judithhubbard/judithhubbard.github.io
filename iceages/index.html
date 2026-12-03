@@ -75,6 +75,8 @@ section { border-top: 2px solid var(--ink); padding-top: 14px; margin-top: 26px;
 .readout table { font-size: 13px; }
 @media (max-width: 1050px) { .p1top { grid-template-columns: minmax(0, 330px) auto; } .p1top .controls { grid-row: span 2; }
   .p1btns { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; } }
+@media (max-width: 640px) { .p1top { grid-template-columns: minmax(0, 1fr); } .p1top .controls { grid-row: auto; } .p1btns { grid-column: 1; }
+  .p1top .readout { padding: 6px; overflow-x: auto; } .p1top .readout table { font-size: 12px; } .readout tbody th { white-space: normal; } }
 .cbox { position: relative; width: 100%; overflow: hidden; }
 .cbox canvas { position: absolute; left: 0; top: 0; }
 h3 { font-size: 14.5px; font-weight: 600; margin: 0 0 6px; }
@@ -133,7 +135,9 @@ canvas { display: block; }
 .player .ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 11.5px; }
 .player button { padding: 2px 9px; }
 .player select, .player input { padding: 1px 4px !important; }
-@media (max-width: 640px) { .player { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .player { grid-template-columns: minmax(0, 1fr); font-size: 12.5px; padding: 3px 0 2px; }
+  .player .row { gap: 4px; } .player button { padding: 1px 6px; font-size: 12.5px; } .player .sep, .player .lbl-long { display: none; } .player .lbl-short { display: inline; }
+  .player select { font-size: 12.5px; } #zLab { display: none; } h1 { font-size: 22px; } }
 .introwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 24px; align-items: start; margin: 0 0 14px; }
 @media (max-width: 860px) { .introwrap { grid-template-columns: minmax(0, 1fr); } }
 .intro { color: var(--muted); max-width: 80ch; }
@@ -187,9 +191,9 @@ canvas { display: block; }
       <label>Speed <select id="speed"><option value="1">1 kyr/s</option><option value="2">2 kyr/s</option><option value="5" selected>5 kyr/s</option><option value="10">10 kyr/s</option><option value="40">40 kyr/s</option></select></label>
       <span class="sep"></span>
       <span id="tNow" hidden></span>
-      <label title="Years from today: + for the future, − for the past. Type a number and press Enter.">Date: <input id="tYears" type="number" step="1000" min="-3000000" max="100000" value="0" style="width:5.5em;font:inherit;font-family:var(--font-num);padding:3px 6px;border:1px solid var(--ink);border-radius:3px"> years from today</label>
+      <label title="Years from today: + for the future, − for the past. Type a number and press Enter.">Date: <input id="tYears" type="number" step="1000" min="-3000000" max="100000" value="0" style="width:5.5em;font:inherit;font-family:var(--font-num);padding:3px 6px;border:1px solid var(--ink);border-radius:3px"><span class="lbl-long"> years from today</span><span class="lbl-short" hidden> yr</span></label>
       <span class="sep"></span>
-      <span>Charts:</span>
+      <span class="lbl-long">Charts:</span>
       <span class="now" id="zLab" style="min-width:0;font-size:13px"></span>
       <button class="zIn" type="button" title="Show a shorter time span (gray box narrower)">Zoom in</button>
       <button class="zOut" type="button" title="Show a longer time span (gray box wider)">Zoom out</button>
@@ -669,7 +673,8 @@ function buildTrackUI(vis, geom) {
     const top = geom.T + k * blockH + 2;
     const x = document.createElement("div"); x.className = "tb"; x.style.top = top + "px";
     const on = starred.includes(tr.id);
-    x.innerHTML = `<button type="button" class="star" aria-pressed="${on}" title="${on ? "Remove from" : "Add to"} the comparison in Part 3">${on ? "★ in Part 3" : "☆ compare"}</button>`;
+    const nar = geom.w < 560;
+    x.innerHTML = `<button type="button" class="star" aria-pressed="${on}" title="${on ? "Remove from" : "Add to"} the comparison in Part 3">${on ? (nar ? "★" : "★ in Part 3") : (nar ? "☆" : "☆ compare")}</button>`;
     x.firstChild.addEventListener("click", () => toggleStar(tr.id));
     box.appendChild(x);
     // grab handle: drag up or down to move the chart
@@ -786,6 +791,10 @@ function drawTime() {
     { const v = tr.get(tr.lr || tr.co2 || tr.series ? st.t : Math.round(st.t));
       label = `${tr.name}:  ` + (Number.isFinite(v) ? tr.val(v) : st.t < 0 ? "no data for the future" : tr.co2 ? "no ice core this old (dots: boron estimates)" : "no data"); }
     g.font = "600 12.5px " + css("--font-ui"); g.textAlign = "left"; g.fillStyle = C.ink;
+    const room = L + pw - (w < 560 ? 44 : 112) - (L + 8);   // space left of the compare button
+    if (g.measureText(label).width > room) { const vtxt = label.slice(tr.name.length); let nm = tr.name;
+      while (nm.length > 4 && g.measureText(nm + "…" + vtxt).width > room) nm = nm.slice(0, -1);
+      label = nm.trimEnd() + "…" + vtxt; }
     g.fillStyle = col; g.fillRect(L, hy - 6, 3, 12); g.fillStyle = C.ink; g.fillText(label, L + 8, hy);
     const labelEnd = L + 8 + g.measureText(label).width; g.font = "12px " + css("--font-ui");
     // right-hand notes / legends (text in ink; coloured line segments carry identity)
@@ -804,7 +813,7 @@ function drawTime() {
   }
   // x axis
   g.fillStyle = C.ink; g.textAlign = "center";
-  const [step, labStep] = span > 1500 ? [250, 500] : span > 700 ? [100, 200] : span > 300 ? [50, 100] : span > 120 ? [10, 50] : [5, 10];
+  let [step, labStep] = span > 1500 ? [250, 500] : span > 700 ? [100, 200] : span > 300 ? [50, 100] : span > 120 ? [10, 50] : [5, 10]; while (labStep / span * pw < 64) { labStep *= 2; step *= 2; }
   for (let t = Math.ceil(t0 / step) * step; t <= t1; t += step) {
     const x = X(t); g.strokeStyle = C.rule; g.beginPath(); g.moveTo(x, yb); g.lineTo(x, yb + 4); g.stroke();
     g.textAlign = x > L + pw - 20 ? "right" : x < L + 20 ? "left" : "center";
@@ -833,7 +842,7 @@ function axisTitle(g, X, L, pw, t0, t1, span, y) {
 }
 function drawCmp() {
   const [g, w, h] = prep(el("cmp")), [t0, t1] = win, span = t1 - t0;
-  const L = 58, Rm = 150, T = 8, B = 40, pw = w - L - Rm, ph = h - T - B, lo = -3, hi = 3;   // right margin holds the line names
+  const narrow = w < 520, L = 58, Rm = narrow ? 14 : 150, T = 8, B = 40, pw = w - L - Rm, ph = h - T - B, lo = -3, hi = 3;   // right margin holds the line names
   cmpGeom = { L, pw };
   const X = (t) => L + (t1 - t) / span * pw, Y = (v) => T + ph - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * ph;
   g.fillStyle = C.panel; g.fillRect(L, T, pw, ph);
@@ -857,14 +866,14 @@ function drawCmp() {
   tags.sort((a, b) => a.y - b.y); for (let k = 1; k < tags.length; k++) tags[k].y = Math.max(tags[k].y, tags[k - 1].y + 15);
   g.font = "600 12px " + css("--font-ui"); g.textAlign = "right";
   g.textAlign = "left";
-  tags.forEach((tg) => { const y = Math.min(Math.max(tg.y, T + 8), T + ph - 8), x = L + pw + 8;
+  if (!narrow) tags.forEach((tg) => { const y = Math.min(Math.max(tg.y, T + 8), T + ph - 8), x = L + pw + 8;
     g.strokeStyle = tg.col; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 14, y); g.stroke();
     g.fillStyle = C.ink; g.fillText(tg.t, x + 19, y); });
   g.font = "12px " + css("--font-ui");
   if (!starred.length) { g.fillStyle = C.muted; g.textAlign = "center"; g.fillText("Click ☆ on charts in Part 2 to add records here.", L + pw / 2, T + ph / 2); }
   const yb = T + ph;
   if (t0 < 0) { const xa = X(0), xb = X(Math.max(t0, T0)); g.fillStyle = "rgba(17,20,23,0.05)"; g.fillRect(xa, T, xb - xa, ph); }
-  g.fillStyle = C.ink; const [step, labStep] = span > 1500 ? [250, 500] : span > 700 ? [100, 200] : span > 300 ? [50, 100] : span > 120 ? [10, 50] : [5, 10];
+  g.fillStyle = C.ink; let [step, labStep] = span > 1500 ? [250, 500] : span > 700 ? [100, 200] : span > 300 ? [50, 100] : span > 120 ? [10, 50] : [5, 10]; while (labStep / span * pw < 64) { labStep *= 2; step *= 2; }
   for (let t = Math.ceil(t0 / step) * step; t <= t1; t += step) { const x = X(t); g.strokeStyle = C.rule; g.beginPath(); g.moveTo(x, yb); g.lineTo(x, yb + 4); g.stroke();
     g.textAlign = x > L + pw - 20 ? "right" : x < L + 20 ? "left" : "center";
     if (t % labStep === 0) g.fillText(span > 1500 ? (t === 0 ? "today" : (t / 1000).toFixed(1) + " Ma") : t === 0 ? "today" : t < 0 ? String(-t) : t.toLocaleString(), x, yb + 14); }
@@ -922,7 +931,7 @@ function drawXYT(cx, cy, lag, wi0, wi1) {
   [[colX, `${cx.name} (X)` + (el("flipX").checked ? ", flipped" : "")], [colY, `${cy.name} (Y)` + (el("flipY").checked ? ", flipped" : "") + (lag ? `, moved ${Math.abs(lag)} kyr ${lag > 0 ? "back in time" : "forward in time"}` : "")]].forEach(([c, t]) => {
     g.strokeStyle = c; g.lineWidth = 2.5; g.beginPath(); g.moveTo(kx, 12); g.lineTo(kx + 16, 12); g.stroke(); g.fillStyle = C.ink; g.fillText(t, kx + 21, 12); kx += g.measureText(t).width + 40; });
   // x axis
-  const yb = T + ph; g.fillStyle = C.ink; const [step, labStep] = span > 1500 ? [250, 1000] : span > 700 ? [100, 200] : span > 300 ? [50, 100] : span > 120 ? [25, 50] : [5, 10];
+  const yb = T + ph; g.fillStyle = C.ink; let [step, labStep] = span > 1500 ? [250, 1000] : span > 700 ? [100, 200] : span > 300 ? [50, 100] : span > 120 ? [25, 50] : [5, 10]; while (labStep / span * pw < 64) { labStep *= 2; step *= 2; }
   for (let t = Math.ceil(t0 / step) * step; t <= t1; t += step) { const x = X(t); g.strokeStyle = C.rule; g.beginPath(); g.moveTo(x, yb); g.lineTo(x, yb + 4); g.stroke();
     g.textAlign = x > L + pw - 20 ? "right" : x < L + 20 ? "left" : "center";
     if (t % labStep === 0) g.fillText(span > 1500 ? (t === 0 ? "today" : (t / 1000).toFixed(1) + " Ma") : t === 0 ? "today" : t < 0 ? String(-t) : t.toLocaleString(), x, yb + 14); }
