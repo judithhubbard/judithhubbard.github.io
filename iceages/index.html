@@ -160,7 +160,7 @@ canvas { display: block; }
         <div class="ctl">
           <label for="ecc">Eccentricity (orbit shape) <span class="val" id="eccV"></span></label>
           <input id="ecc" type="range" min="0" max="0.06" step="0.0005">
-          <div class="hint">0 = circle. Past range 0–0.058.</div>
+          <div class="hint">0 = circle. Past range 0–0.057.</div>
         </div>
         <div class="ctl">
           <label for="obl">Obliquity (tilt) <span class="val" id="oblV"></span></label>
@@ -227,9 +227,9 @@ canvas { display: block; }
 
   <div class="sources">
     <p>Orbital parameters, 1,000 to 3 million years ago: Berger, A. &amp; Loutre, M. F. (1991). Insolation values for the climate of the last 10 million years. <i>Quaternary Science Reviews</i> 10, 297–317 (NOAA NCEI Paleoclimatology, orbit91). Today and the next 100,000 years: Berger, A. (1978). Long-term variations of daily insolation and Quaternary climatic changes. <i>Journal of the Atmospheric Sciences</i> 35, 2362–2367 (NOAA NCEI, bein1 and bein11). The two solutions differ slightly where they meet (eccentricity by about 0.0005). Sunlight calculated from these parameters with a solar constant of 1360 W/m²; dates use a calendar fixed to the March equinox (March 20). Total summer energy: sunlight summed over all days with more than 275 W/m², after Huybers, P. (2006). Early Pleistocene glacial cycles and the integrated summer insolation forcing. <i>Science</i> 313, 508–511.</p>
-    <p>CO₂: ice cores, Bereiter, B. et al. (2015). Revision of the EPICA Dome C CO₂ record from 800 to 600 kyr before present. <i>Geophysical Research Letters</i>, doi:10.1002/2014GL061957 (composite record, NOAA NCEI). Boron-isotope estimates (dots, ±1σ): Dyez, K. A., Hönisch, B. &amp; Schmidt, G. A. (2018). Early Pleistocene obliquity-scale pCO₂ variability at ~1.5 million years ago. <i>Paleoceanography and Paleoclimatology</i>, doi:10.1029/2018PA003349; de la Vega, E. et al. (2020). Atmospheric CO₂ during the Mid-Piacenzian Warm Period and the M2 glaciation. <i>Scientific Reports</i> 10, 11002; Martínez-Botí, M. A. et al. (2015). Plio-Pleistocene climate sensitivity evaluated using high-resolution CO₂ records. <i>Nature</i> 518, 49–54. Values as recalculated in the Paleo-CO₂ (CenCO₂PIP) database, highest-quality category only (NOAA NCEI). The ice-core record ends in 2001 (368 ppm); today’s value is about 420 ppm.</p>
+    <p>CO₂: ice cores, Bereiter, B. et al. (2015). Revision of the EPICA Dome C CO₂ record from 800 to 600 kyr before present. <i>Geophysical Research Letters</i>, doi:10.1002/2014GL061957 (composite record, NOAA NCEI). Boron-isotope estimates (dots, ±1σ): Dyez, K. A., Hönisch, B. &amp; Schmidt, G. A. (2018). Early Pleistocene obliquity-scale pCO₂ variability at ~1.5 million years ago. <i>Paleoceanography and Paleoclimatology</i>, doi:10.1029/2018PA003349; de la Vega, E. et al. (2020). Atmospheric CO₂ during the Mid-Piacenzian Warm Period and the M2 glaciation. <i>Scientific Reports</i> 10, 11002; Martínez-Botí, M. A. et al. (2015). Plio-Pleistocene climate sensitivity evaluated using high-resolution CO₂ records. <i>Nature</i> 518, 49–54. Values as recalculated in the Paleo-CO₂ (CenCO₂PIP) database, highest-quality category only (NOAA NCEI). The ice-core record ends in 2001 (368 ppm); today’s value is about 425 ppm.</p>
     <p>Dust: dust mass accumulation rate at ODP Site 1090, subantarctic Atlantic. Martínez-García, A. et al. (2011). Southern Ocean dust–climate coupling over the past four million years. <i>Nature</i> 476, 312–316 (data: PANGAEA, doi:10.1594/PANGAEA.767458, CC-BY 3.0).</p>
-    <p>Ice volume: benthic foraminifera δ¹⁸O stack, Lisiecki, L. E. &amp; Raymo, M. E. (2005). A Pliocene-Pleistocene stack of 57 globally distributed benthic δ¹⁸O records. <i>Paleoceanography</i> 20, PA1003. Higher δ¹⁸O means more ice on land and colder deep water. Rate of ice loss: change in δ¹⁸O per 1,000 years after a 5,000-year running mean. Note that the LR04 timescale was partly tuned to orbital forcing.</p>
+    <p>Benthic δ¹⁸O (ice volume and deep-water temperature): benthic foraminifera δ¹⁸O stack, Lisiecki, L. E. &amp; Raymo, M. E. (2005). A Pliocene-Pleistocene stack of 57 globally distributed benthic δ¹⁸O records. <i>Paleoceanography</i> 20, PA1003. Higher δ¹⁸O means more ice on land and colder deep water. Rate of ice loss: change in δ¹⁸O per 1,000 years after a 5,000-year running mean. Note that the LR04 timescale was partly tuned to orbital forcing.</p>
   </div>
   <footer class="foot">
     <span>Made by Judith Hubbard · <a href="https://earthquakeinsights.substack.com" data-ev="earthquake-insights">Earthquake Insights</a> · <a href="https://earthquakeinsights.com/unusual/" data-ev="unusual-earthquakes">Unusual earthquakes</a> · <a href="https://judithhubbard.github.io/snowball-earth-model/" data-ev="snowball">Snowball Earth model</a> · <a href="https://statebilltracker.org" data-ev="state-bill-tracker">State Bill Tracker</a></span>
@@ -562,12 +562,12 @@ const tracks = [
   { id: "ecc", group: "orbit", name: "Eccentricity", get: (t) => D.e[t - T0], val: (v) => v.toFixed(4), lo: 0, hi: 0.06, ticks: [0, 0.03, 0.06], fmt: (v) => v.toFixed(2) },
   { id: "obl", group: "orbit", name: "Obliquity (tilt)", get: (t) => D.o[t - T0], val: (v) => v.toFixed(2) + "°", lo: 22, hi: 24.6, ticks: [22, 23, 24], fmt: (v) => v.toFixed(0) + "°" },
   { id: "prec", group: "orbit", name: "Precession index (e·sin ϖ)", get: (t) => PREC[t - T0], val: (v) => v.toFixed(4), lo: -0.06, hi: 0.06, ticks: [-0.05, 0, 0.05], fmt: (v) => v.toFixed(2) },
-  { id: "q65", group: "sun", name: "Sunlight at 65°N, June solstice", get: (t) => Q65[t - T0], val: (v) => v.toFixed(0) + " W/m²", lo: 440, hi: 580, ticks: [450, 500, 550], fmt: (v) => v.toFixed(0) },
+  { id: "q65", group: "sun", name: "Sunlight at 65°N, June solstice", get: (t) => Q65[t - T0], val: (v) => v.toFixed(0) + " W/m²", lo: 420, hi: 580, ticks: [450, 500, 550], fmt: (v) => v.toFixed(0) },
   { id: "js", group: "sun", name: "Total summer energy at 65°N (days above 275 W/m²)", get: (t) => JS[t - T0], val: (v) => v.toFixed(2) + " GJ/m²", lo: 4.6, hi: 5.3, ticks: [4.8, 5.0, 5.2], fmt: (v) => v.toFixed(1) },
   { id: "co2", group: "earth", col: COL.co2, name: "Atmospheric CO₂", co2: true, get: (t) => iceCO2At(t), val: (v) => v.toFixed(0) + " ppm", lo: 150, hi: 480, ticks: [200, 300, 400], fmt: (v) => v.toFixed(0) },
   { id: "dust", group: "earth", col: COL.dust, name: "Dust reaching the Southern Ocean (ODP 1090)", series: ["dustT", "dustV"], get: (t) => seriesAt(D.dustT, D.dustV, t), val: (v) => v.toFixed(1) + " g/cm² per 1,000 yr", lo: 0, hi: 20, ticks: [0, 5, 10, 15], fmt: (v) => v.toFixed(0) },
-  { id: "ice", group: "earth", col: COL.ice, name: "Ice volume (benthic δ¹⁸O)", lr: true, get: (t) => lrAt(t), val: (v) => v.toFixed(2) + " ‰", lo: 5.2, hi: 2.4, ticks: [3, 4, 5], fmt: (v) => v.toFixed(0) },
-  { id: "loss", group: "earth", col: COL.ice, name: "Rate of ice loss (change in δ¹⁸O per 1,000 yr)", get: (t) => LOSS[t - T0], val: (v) => v.toFixed(3) + " ‰/kyr", lo: -0.15, hi: 0.3, ticks: [-0.1, 0, 0.1, 0.2], fmt: (v) => v.toFixed(1) },
+  { id: "ice", group: "earth", col: COL.ice, name: "Benthic δ¹⁸O (ice volume + deep-water temperature)", lr: true, get: (t) => lrAt(t), val: (v) => v.toFixed(2) + " ‰", lo: 5.2, hi: 2.4, ticks: [3, 4, 5], fmt: (v) => v.toFixed(0) },
+  { id: "loss", group: "earth", col: COL.ice, name: "Rate of δ¹⁸O decrease per 1,000 yr (ice loss + deep-water warming)", get: (t) => LOSS[t - T0], val: (v) => v.toFixed(3) + " ‰/kyr", lo: -0.15, hi: 0.3, ticks: [-0.1, 0, 0.1, 0.2], fmt: (v) => v.toFixed(1) },
 ];
 const TRACK_H = 104, TRACK_GAP = 12, HEAD = 27, TB_T = 4, TB_B = 40;
 let order = tracks.map((tr) => tr.id), shown = new Set(order);
@@ -584,8 +584,8 @@ const CMP = [
   { id: "js", name: "Summer energy 65°N", unit: "GJ/m²", a: (i) => JS[i] },
   { id: "co2", name: "CO₂ (ice cores)", unit: "ppm", a: (i) => CO2_1[i] },
   { id: "dust", name: "Dust", unit: "g/cm² per 1,000 yr", a: (i) => DUST_1[i] },
-  { id: "ice", name: "Ice volume", unit: "benthic δ¹⁸O, ‰; higher = more ice", a: (i) => LR1[i], flipName: ["more ice ↑", "less ice ↑"] },
-  { id: "loss", name: "Ice loss rate", unit: "‰ per 1,000 yr; up = melting", a: (i) => LOSS[i] },
+  { id: "ice", name: "Benthic δ¹⁸O", unit: "‰; higher = more ice, colder deep water", a: (i) => LR1[i], flipName: ["more ice ↑", "less ice ↑"] },
+  { id: "loss", name: "δ¹⁸O decrease rate", unit: "‰ per 1,000 yr; up = melting or warming", a: (i) => LOSS[i] },
 ];
 let cmpFlip = new Set(["ice"]);
 const cmpCol = (id) => colOf(tracks.find((x) => x.id === id));
@@ -750,7 +750,8 @@ function drawTime() {
     const key = (items) => { let x = L + pw - 8; const ky = y0 + 10; g.textAlign = "right"; items.slice().reverse().forEach(([c, lw, t, dash]) => { const ww = g.measureText(t).width; g.fillStyle = "rgba(245,247,248,0.92)"; g.fillRect(x - ww - 28, ky - 8, ww + 30, 16); g.fillStyle = C.ink; g.fillText(t, x, ky); if (c) { g.strokeStyle = c; g.lineWidth = lw; if (dash) g.setLineDash([5, 3]); g.beginPath(); g.moveTo(x - ww - 24, ky); g.lineTo(x - ww - 6, ky); g.stroke(); g.setLineDash([]); } x -= ww + 38; }); };
     if (tr.lr) key([[null, 0, "more ice ↓"]]);
     if (tr.series) key([[null, 0, "more dust ↑"]]);
-    if (tr.id === "loss") key([[null, 0, "up = melting"]]);
+    if (tr.id === "loss") key([[null, 0, "up = melting or warming"]]);
+    if (tr.id === "prec") key([[null, 0, "up = less northern summer sunlight"]]);
     if (tr.co2) key([[col, 1.6, "ice cores"], [COL.co2pt, 3, "boron isotopes (±1σ)"]]);
   });
   const yb = h - B;
